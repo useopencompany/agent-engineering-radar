@@ -1,77 +1,76 @@
 # Agent Engineering Radar
 
-Most writing about AI agents is either theory with no operating value or demos that fall apart under real workload. This repo is a filter.
+Most writing about AI agents is either theory with no operating value or demos that fall apart under real workload. This is a filter.
 
-We track the papers, posts, repos, and implementation patterns that actually help teams build better agents: more reliable tool use, cleaner orchestration, tighter evals, and fewer unforced errors.
+We track the papers, posts, and implementation patterns that actually help teams build better agents. Every entry earns its place by answering one question: does this change how you design, ship, or evaluate a system?
 
 Maintained by [Open Company](https://github.com/useopencompany) and contributors.
 
-## What this repo is
+---
 
-This is a curated radar for people building agents in production or heading there soon.
+## What we've found so far
 
-For each area, the goal is to answer three practical questions:
+A few things that kept showing up across sources and held up:
 
-- What is worth reading?
-- What seems to work?
-- Where are the failure modes?
+**Tool design beats prompt engineering.** The [SWE-agent paper](https://arxiv.org/abs/2405.15793) showed that a small set of purpose-built tools (search, view, edit, run) outperforms giving agents raw shell access. Before you touch the prompt, check whether your tools are built for agent ergonomics, not human ergonomics.
 
-## What this repo is not
+**Short, focused contexts work better than long ones.** [Amp puts it plainly](https://ampcode.com/notes/200k-tokens-is-plenty): agents get drunk on too many tokens. [Research confirms](https://arxiv.org/abs/2307.03172) that performance drops when relevant information is buried in the middle of a long context. Design for quality, not capacity.
 
-- A hype feed
-- A dumping ground for every new paper
-- A benchmark leaderboard without context
+**The bottleneck has shifted.** Frontier models are capable enough that the scaffolding around them is now the main constraint. The teams seeing the biggest gains are redesigning workflows, permission systems, and repo structure for agents, not waiting for the next model upgrade.
 
-If a resource does not change how you design, ship, or evaluate an agent, it probably does not belong here.
+**Retrieve tool documentation at inference time; don't rely on model weights.** API schemas change. Model weights don't. [Gorilla](https://arxiv.org/abs/2305.15334) showed that RAG over current API docs cuts hallucinated function calls. If your agent selects tools based on training data, you're already behind.
+
+**The real threat is indirect prompt injection.** The primary attack surface for deployed agents isn't user input. It's tool outputs. A malicious web page or document can inject instructions into an agent's context mid-task. [Simple defenses don't hold](https://arxiv.org/abs/2310.12815). Design with minimal privilege and human review on high-stakes actions.
+
+**Evals need to be executable.** LLM-judged evals are noisier than test-suite or functional-check evaluations. If you can't write a verifier, you're probably not measuring the right thing.
+
+---
+
+## Start here
+
+If you only read a few things:
+
+- [Harness engineering at OpenAI](https://openai.com/index/harness-engineering/) — the clearest description of what agent engineering actually looks like inside a serious org
+- [How to Build an Agent (Amp)](https://ampcode.com/notes/how-to-build-an-agent) — a working code-editing agent in under 400 lines. It's a loop, not a platform.
+- [SWE-agent: Agent-Computer Interfaces](https://arxiv.org/abs/2405.15793) — why ACI design, not model capability, drove the biggest performance gains on SWE-bench
+- [Lost in the Middle](https://arxiv.org/abs/2307.03172) — context position effects every practitioner needs to know about
+- [The Coding Agent Is Dead (Amp)](https://ampcode.com/news/the-coding-agent-is-dead) — where the field is heading, argued clearly
+
+---
 
 ## Coverage
 
-We organize the radar around the parts of agent systems that usually break first or matter most:
+Organized around the parts of agent systems that usually break first:
 
-- Architecture and orchestration
-- Tool use and structured outputs
-- Memory and context management
-- Planning and reasoning loops
-- Evaluation and reliability
-- Safety, permissions, and guardrails
+- Architecture and orchestration — harness design, subagent decomposition, multi-agent coordination
+- Tool use and structured outputs — ACI design, function calling, error recovery
+- Memory and context management — compaction, retrieval, session continuity
+- Planning and reasoning loops — ReAct, Reflexion, Self-Refine, tree search
+- Evaluation and reliability — SWE-bench, Tau-bench, WebArena, executable evals
+- Safety, permissions, and guardrails — prompt injection, sandboxing, permission models
 
-## How to read the radar
+### Research files
 
-Each topic will eventually land in one of three states:
+| File | What's in it |
+|---|---|
+| [adjacent.md](research/agent-engineering/adjacent.md) | OpenAI Codex, Terminal-Bench — harness engineering and eval infrastructure |
+| [amp.md](research/agent-engineering/amp.md) | Permissions, tools, context management, and Amp's strategic writing |
+| [claude-code.md](research/agent-engineering/claude-code.md) | Claude Code docs, subagents, Anthropic architecture |
+| [factory.md](research/agent-engineering/factory.md) | Droid, autonomy tiers, AGENTS.md, linter-as-feedback |
+| [opencode.md](research/agent-engineering/opencode.md) | Lean open harness design, providers, config patterns |
+| [academic.md](research/agent-engineering/academic.md) | 21 papers with opinionated writeups — what held up, what didn't |
 
-- `Tracking`: worth watching, but we do not have a strong view yet
-- `Documented`: important patterns and references are collected
-- `Opinionated`: we have enough evidence to recommend a default approach
-
-The point is not to look comprehensive. The point is to be useful.
+---
 
 ## Editorial standard
 
-We bias toward material that is specific, reproducible, and operationally relevant.
+Every entry needs a concrete claim, evidence from real use or evaluation, and clear limitations. Entries that sound smart but don't survive contact with a real system don't belong here.
 
-Strong additions usually include:
-
-- A concrete claim
-- Evidence from implementation, evaluation, or repeated use
-- Clear limitations
-- A reason an engineering team should care
-
-Weak additions usually sound smart but do not survive contact with a real system.
+---
 
 ## Contributing
 
-Open an issue or send a PR if you have a resource that changed your mind or improved your system.
-
-Include:
-
-- A short summary of the idea
-- Why it matters in practice
-- When it works
-- When it breaks
-
-## Current state
-
-This repo is still early. The taxonomy is here; the deeper writeups and references are what come next.
+Open an issue or PR with a resource that changed your mind or improved your system. Include what it claims, why it matters in practice, and where it breaks.
 
 ## License
 
