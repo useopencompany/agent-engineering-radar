@@ -132,6 +132,34 @@ Worth your time if:
 - You are building internal agent eval infrastructure.
 - You care about data generation and optimization, not just leaderboard screenshots.
 
+### Midday ai-sdk-tools: extracted agent infrastructure as open-source library
+
+Source: [ai-sdk-tools](https://github.com/midday-ai/ai-sdk-tools) (MIT, 2k+ stars)
+
+Verdict: Worth reading.
+
+What it says:
+
+- Midday, an open-source business management platform, extracted their internal AI agent infrastructure into a standalone library extending the Vercel AI SDK.
+- The library ships six packages: agents (multi-agent orchestration), memory (persistent context), artifacts (typed streaming to React), store (state management), cache (tool-level caching), and devtools.
+- The agents package introduces pattern-based routing via `matchOn` (strings and regex) that dispatches to specialist agents before hitting the model, cutting unnecessary LLM calls. An orchestrator agent holds a `handoffs` array for model-mediated routing when patterns don't match.
+- The memory package provides a working-memory scratchpad (user preferences, learned facts) with pluggable backends (Drizzle for SQL, Upstash for Redis, in-memory for dev) and a simple 4-method provider interface.
+- The artifacts package defines Zod-validated schemas that stream structured data to React hooks with progress tracking, cancellation, and error handling — a concrete answer to "how does an agent push typed data to a UI."
+- Separately, Midday exposes 50+ business tools via an MCP server with granular read/write permissions, letting external agents (Cursor, Claude Desktop) operate on user data.
+
+Why it matters:
+
+- Pattern-based routing before LLM is a practical latency and cost optimization that most orchestration frameworks ignore. It sits between hard-coded routing and full LLM triage.
+- The working-memory scratchpad is a simpler, production-tested alternative to MemGPT-style paging. It shows that basic key-value persistence across sessions covers most real agent memory needs.
+- Typed artifact streaming solves a gap the radar hasn't covered: how agents deliver structured, progressive results to a frontend. Zod schemas as the contract between agent and UI is a clean pattern.
+- MCP-as-product-API (not just MCP-as-dev-tool) is an emerging pattern where products expose their domain as tool surfaces for external agents. Midday's 50+ tools with permission scoping is one of the more complete public examples.
+
+Worth your time if:
+
+- You are building agent orchestration and want a reference for routing strategies below full LLM triage.
+- You need patterns for agent-to-UI data streaming beyond plain text.
+- You are evaluating MCP as an integration surface for your own product.
+
 ## Cross-Cutting Themes
 
 - Harnesses are becoming products in their own right.
