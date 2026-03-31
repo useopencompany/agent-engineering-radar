@@ -33,6 +33,7 @@ The current frontier is not “who has the smartest prompt.” It is:
 - Factory is strongest when it gets concrete about autonomy levels, evals, and agent-native workflows. Ignore the enterprise puff; read the technical posts.
 - OpenAI currently has the best writing on harness engineering as an engineering discipline, not just an AI product feature.
 - Terminal-Bench has become core infrastructure for this category. If a team is not measuring on something like it, their claims should be discounted.
+- Hermes Agent (Nous Research) has the most thorough context engineering implementation in any open codebase. The frozen memory snapshot pattern (preserving prompt prefix cache by never mutating the system prompt mid-session), iterative context compression (updating summaries instead of regenerating), and background prefetch (zero retrieval latency) are all directly applicable to production agent runtimes.
 - Academic: the papers that genuinely changed how people build agents are ReAct, Self-Refine, Gorilla, SWE-agent (ACI), SWE-bench, Tau-bench, Lost in the Middle, and the prompt injection work (Liu et al., AgentDojo). Everything else is either upstream foundations or downstream elaboration. See [academic.md](./academic.md) for full writeups.
 
 ## Reading Order
@@ -42,6 +43,7 @@ The current frontier is not “who has the smartest prompt.” It is:
 - Read [amp.md](./amp.md) for workflow, permissions, and strong product opinions.
 - Read [factory.md](./factory.md) for autonomy levels, evals, and the enterprise execution model.
 - Read [opencode.md](./opencode.md) for a leaner, open, highly configurable reference point.
+- Read [hermes.md](./hermes.md) for the most detailed context engineering implementation in any open codebase: frozen memory snapshots, iterative compression, background prefetch.
 
 ## Files
 
@@ -50,4 +52,5 @@ The current frontier is not “who has the smartest prompt.” It is:
 - [amp.md](./amp.md)
 - [factory.md](./factory.md)
 - [opencode.md](./opencode.md)
+- [hermes.md](./hermes.md)
 - [academic.md](./academic.md)
