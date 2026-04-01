@@ -58,6 +58,7 @@ Organized around the parts of agent systems that usually break first:
 | [claude-code.md](research/agent-engineering/claude-code.md) | Claude Code docs, subagents, Anthropic architecture |
 | [factory.md](research/agent-engineering/factory.md) | Droid, autonomy tiers, AGENTS.md, linter-as-feedback |
 | [opencode.md](research/agent-engineering/opencode.md) | Lean open harness design, providers, config patterns |
+| [hermes.md](research/agent-engineering/hermes.md) | Frozen memory snapshots, iterative compression, background prefetch, prompt injection hardening |
 | [academic.md](research/agent-engineering/academic.md) | 21 papers with opinionated writeups — what held up, what didn't |
 
 ---
