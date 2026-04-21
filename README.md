@@ -40,16 +40,28 @@ If you only read a few things:
 
 ## Coverage
 
-Organized around the parts of agent systems that usually break first:
+Two tracks, with overlap where it matters.
+
+**Agent engineering** — the parts of agent systems that usually break first:
 
 - Architecture and orchestration — harness design, subagent decomposition, multi-agent coordination
 - Tool use and structured outputs — ACI design, function calling, error recovery
-- Memory and context management — compaction, retrieval, session continuity
 - Planning and reasoning loops — ReAct, Reflexion, Self-Refine, tree search
 - Evaluation and reliability — SWE-bench, Tau-bench, WebArena, executable evals
 - Safety, permissions, and guardrails — prompt injection, sandboxing, permission models
 
+**Context engineering** — the merging property across every serious agent system we have looked at. Agents are how work gets done; context is what the model sees when it does it. Most "agent bugs" are actually context bugs.
+
+- Retrieval architecture — BM25/vector/rerank fusion, contextual retrieval, query expansion, chunking
+- Memory systems — working memory, long-term memory, user modeling, session lineage
+- Context compaction — summarization, pruning, handoff formats, information preservation
+- Prompt caching — prefix cache strategy, breakpoint placement, frozen snapshots
+- Context window economics — token budgets, position effects, minimum-viable context
+- Indirect prompt injection — detection, sandboxing, minimum-privilege defenses
+
 ### Research files
+
+**Agent engineering** ([index](research/agent-engineering/README.md))
 
 | File | What's in it |
 |---|---|
@@ -61,6 +73,12 @@ Organized around the parts of agent systems that usually break first:
 | [hermes.md](research/agent-engineering/hermes.md) | Frozen memory snapshots, iterative compression, background prefetch, prompt injection hardening |
 | [goose.md](research/agent-engineering/goose.md) | MCP-native tool architecture, declarative providers, layered security pipeline, MOIM context injection |
 | [academic.md](research/agent-engineering/academic.md) | 21 papers with opinionated writeups — what held up, what didn't |
+
+**Context engineering** ([index](research/context-engineering/README.md))
+
+| File | What's in it |
+|---|---|
+| [qmd.md](research/context-engineering/qmd.md) | Context trees, position-aware RRF/rerank blend, minimal MCP surface, HTTP transport for model warmth |
 
 ---
 
