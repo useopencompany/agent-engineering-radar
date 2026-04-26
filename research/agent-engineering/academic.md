@@ -298,6 +298,39 @@ Status: Well-cited. Directly influences several production memory systems.
 
 ---
 
+### Recursive Language Models
+
+Authors: Zhang, Kraska, Khattab (MIT)
+Year: 2025
+Link: [arxiv.org/abs/2512.24601](https://arxiv.org/abs/2512.24601)
+
+Verdict: Track it.
+
+What it says:
+
+- Treats long prompts as an external programmable environment, not as model input. The full context is loaded into a Python REPL as a variable; the root LM sees only the user query and a description of the REPL.
+- The model writes Python — regex, slice, filter — to inspect structure, then calls a recursive sub-LM over relevant chunks as if it were a function in code. Returns via `FINAL(answer)` or `FINAL_VAR(name)`.
+- On OOLONG-132k, RLM(GPT-5-mini) outperforms vanilla GPT-5 by 34 points (~114%) at comparable per-query cost. On BrowseComp-Plus at 1,000 documents, RLM(GPT-5) is the only configuration that maintains near-perfect accuracy. On LoCoDiff (75k-token git histories), GPT-5 solves under 10% while RLM one-shots the task.
+- A post-trained variant, RLM-Qwen3-8B, beats its base model by 28.3% on average and approaches vanilla GPT-5 on three of four long-context benchmarks — evidence that recursion is a learnable behavior, not just a prompting trick.
+
+Why it matters:
+
+- The cleanest articulation yet of "context as environment, not input." Generalizes the MemGPT framing by replacing a bespoke memory API with a general Python REPL — a sharper Agent-Computer Interface for the context layer.
+- The root LM's context never grows with input length. That sidesteps Lost in the Middle and prefix-cache invalidation simultaneously, and it puts concrete numbers behind the "short focused threads beat long ones" intuition.
+- The recursive LM call composes naturally with the rest of an agent stack: retrieval, tool use, sub-agents — they all become Python callables in the same REPL.
+
+Limitations:
+
+- Sub-calls are blocking and have no prefix caching. Latency runs from seconds to several minutes per query, which rules it out for interactive use today.
+- Counting tasks degrade at long context lengths because errors aggregate across recursive calls.
+- No guarantees on total cost or runtime per query — the agent decides how aggressively to decompose.
+- Assumes the task decomposes. Queries that require holistic cross-context reasoning that does not partition cleanly are not a good fit.
+- Pre-print as of December 2025. No production deployments yet.
+
+Status: Track it. The framing is the contribution and it lands cleanly. Whether it ships depends on inference-engine support for parallel sub-calls and prefix caching across recursive calls. Code: [github.com/alexzhang13/rlm](https://github.com/alexzhang13/rlm).
+
+---
+
 ## Evaluation and Benchmarks
 
 ### SWE-bench: Can Language Models Resolve Real-world GitHub Issues?

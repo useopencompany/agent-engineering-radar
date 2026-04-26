@@ -73,7 +73,7 @@ Two tracks, with overlap where it matters.
 | [hermes.md](research/agent-engineering/hermes.md) | Frozen memory snapshots, iterative compression, background prefetch, prompt injection hardening |
 | [goose.md](research/agent-engineering/goose.md) | MCP-native tool architecture, declarative providers, layered security pipeline, MOIM context injection |
 | [pi-mono.md](research/agent-engineering/pi-mono.md) | Steering/follow-up queues, AgentMessage/LLM split, deliberate refusal of MCP, session trees, OSS session sharing |
-| [academic.md](research/agent-engineering/academic.md) | 21 papers with opinionated writeups — what held up, what didn't |
+| [academic.md](research/agent-engineering/academic.md) | 22 papers with opinionated writeups — what held up, what didn't |
 
 **Context engineering** ([index](research/context-engineering/README.md))
 
