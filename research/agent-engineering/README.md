@@ -36,6 +36,7 @@ The current frontier is not “who has the smartest prompt.” It is:
 - Terminal-Bench has become core infrastructure for this category. If a team is not measuring on something like it, their claims should be discounted.
 - Hermes Agent (Nous Research) has the most thorough context engineering implementation in any open codebase. The frozen memory snapshot pattern (preserving prompt prefix cache by never mutating the system prompt mid-session), iterative context compression (updating summaries instead of regenerating), and background prefetch (zero retrieval latency) are all directly applicable to production agent runtimes.
 - Goose (Block) is the strongest reference for MCP-native agent architecture. The decision to make `McpClientTrait` the universal tool interface means the entire extension system is interoperable by default. The MOIM pattern (ephemeral context injection from extensions), multi-layer security inspection pipeline, and declarative provider system are all worth studying.
+- Pi (Mario Zechner) is the coherent counterpoint to Goose: a small TypeScript agent runtime plus a coding agent that explicitly refuses MCP, sub-agents, plan mode, and permission popups in the core, pushing everything into a typed extension layer. Worth reading for the runtime mechanics (steering/follow-up queues with drain modes, AgentMessage/LLM split, observational-vs-barrier semantics, unanimous tool termination) and for the OSS session sharing pattern that treats real coding traces as the eval set.
 - Academic: the papers that genuinely changed how people build agents are ReAct, Self-Refine, Gorilla, SWE-agent (ACI), SWE-bench, Tau-bench, Lost in the Middle, and the prompt injection work (Liu et al., AgentDojo). Everything else is either upstream foundations or downstream elaboration. See [academic.md](./academic.md) for full writeups.
 
 ## Reading Order
@@ -46,6 +47,7 @@ The current frontier is not “who has the smartest prompt.” It is:
 - Read [factory.md](./factory.md) for autonomy levels, evals, and the enterprise execution model.
 - Read [opencode.md](./opencode.md) for a leaner, open, highly configurable reference point.
 - Read [goose.md](./goose.md) for the deepest MCP integration in any open agent runtime: unified tool interface, declarative providers, layered security, and ephemeral context injection.
+- Read [pi-mono.md](./pi-mono.md) right after Goose for the deliberate counter-position: a small TypeScript runtime, no MCP in core, runtime primitives for steering and follow-up queues, and OSS session sharing as eval data.
 - Read [hermes.md](./hermes.md) for the most detailed context engineering implementation in any open codebase: frozen memory snapshots, iterative compression, background prefetch.
 
 ## Files
@@ -57,4 +59,5 @@ The current frontier is not “who has the smartest prompt.” It is:
 - [opencode.md](./opencode.md)
 - [hermes.md](./hermes.md)
 - [goose.md](./goose.md)
+- [pi-mono.md](./pi-mono.md)
 - [academic.md](./academic.md)
