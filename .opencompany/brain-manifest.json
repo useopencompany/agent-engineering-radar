@@ -1,0 +1,21 @@
+{
+  "root": "brain",
+  "references": [
+    {
+      "path": "new-folder/",
+      "type": "folder"
+    }
+  ],
+  "files": [
+    {
+      "path": "new-folder/new-note.md",
+      "hash": "678150a37186e7d385b25ef2a409ec73b2b01a9762df6d71e6b0c779edfe1cf1",
+      "sizeBytes": 14
+    }
+  ],
+  "limits": {
+    "maxFiles": 80,
+    "maxBytes": 2097152,
+    "maxFileBytes": 262144
+  }
+}
